@@ -43,6 +43,35 @@ ul.task-list li input[type="checkbox"] {
 <link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="index_files/libs/bootstrap/bootstrap-402dc50261e4fabab551790287b2b258.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -81,6 +110,9 @@ ul.task-list li input[type="checkbox"] {
 <h1>Introduction</h1>
 <section id="classical-general-equilibrium-model" class="level2">
 <h2 class="anchored" data-anchor-id="classical-general-equilibrium-model">Classical General Equilibrium Model</h2>
+<div id="fig-classical-eq" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-classical-eq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="tex2jax_ignore" style="text-align: center; overflow-x: auto; padding: 10px;">
 <script type="text/tikz">
 \begin{tikzpicture}[
@@ -135,7 +167,7 @@ ul.task-list li input[type="checkbox"] {
 \end{scope}
 \draw[dashproj] (1.8,5.6) -- (1.8,8.6);
 
-% PANEL (E): MIDDLE-RIGHT - MONEY MARKET (Smooth curve replacement for MV hyperbola)
+% PANEL (E): MIDDLE-RIGHT - MONEY MARKET
 \begin{scope}[shift={(6.4,3.8)}]
     \draw[axis] (0,0) -- (0,2.7) node[above] {$Q$};
     \draw[axis] (0,0) -- (3.8,0) node[right] {$P$};
@@ -167,15 +199,28 @@ ul.task-list li input[type="checkbox"] {
 </div>
 
 <script>
-const l = document.createElement('link');
-l.rel = 'stylesheet';
-l.href = 'https://tikzjax.' + 'com/v1/fonts.css';
-document.head.appendChild(l);
+if (!window.tikzJaxLoaded) {
+  window.tikzJaxLoaded = true;
+  const l = document.createElement('link');
+  l.rel = 'stylesheet';
+  l.href = 'https://tikzjax.' + 'com/v1/fonts.css';
+  document.head.appendChild(l);
 
-const s = document.createElement('script');
-s.src = 'https://tikzjax.' + 'com/v1/tikzjax.js';
-document.body.appendChild(s);
+  const s = document.createElement('script');
+  s.src = 'https://tikzjax.' + 'com/v1/tikzjax.js';
+  document.body.appendChild(s);
+}
 </script>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-classical-eq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Classical General Equilibrium Model: Real and Monetary Sector Determination
+</figcaption>
+</figure>
+</div>
+<p>The five-panel diagram in <a href="#fig-classical-eq" class="quarto-xref">Figure&nbsp;1</a> illustrates the <strong>Classical General Equilibrium Model</strong>, capturing the core neoclassical dichotomy between the real and monetary sectors of an economy. In this framework, real macroeconomic variables—namely employment, aggregate output, the real wage, and the real interest rate—are determined entirely on the supply side through perfectly flexible prices and wages, while nominal variables such as the general price level and the nominal wage are determined independently by the money supply.</p>
+<p>The determination of real equilibrium begins in the labor market, depicted in <strong>Panel (C)</strong> of <a href="#fig-classical-eq" class="quarto-xref">Figure&nbsp;1</a>, where the demand for labor (<span class="math inline">\(D_L\)</span>) slopes downward in accordance with the diminishing marginal product of labor, and the supply of labor (<span class="math inline">\(S_L\)</span>) slopes upward as workers trade off leisure for higher real purchasing power. Because nominal wages and prices adjust instantaneously, the market clears at point <span class="math inline">\(E\)</span>, establishing the equilibrium real wage (<span class="math inline">\(W/P\)</span>) and full-employment labor input (<span class="math inline">\(N_F\)</span>). Projecting this full-employment level upward into <strong>Panel (B)</strong> along the short-run aggregate production function, <span class="math inline">\(Q = f(N)\)</span>, yields the economy’s full-employment level of real output (<span class="math inline">\(Q\)</span>) at point <span class="math inline">\(E\)</span>. This output level is entirely supply-determined and invariant to fluctuations in aggregate demand.</p>
+<p>Once full-employment output is fixed, the goods market in <strong>Panel (A)</strong> of <a href="#fig-classical-eq" class="quarto-xref">Figure&nbsp;1</a> establishes equilibrium between desired saving (<span class="math inline">\(S\)</span>) and desired investment (<span class="math inline">\(I\)</span>). Here, saving is an increasing function of the real interest rate (<span class="math inline">\(r\)</span>) due to intertemporal substitution, whereas investment is a decreasing function of the real interest rate because higher borrowing costs reduce the profitability of marginal capital projects. The intersection of the <span class="math inline">\(S\)</span> and <span class="math inline">\(I\)</span> schedules at point <span class="math inline">\(E\)</span> determines the equilibrium real interest rate (<span class="math inline">\(r\)</span>) that ensures total output is fully absorbed without excess demand or unsold inventories.</p>
+<p>The transition from the real sector to the nominal sector occurs in the money market, shown in <strong>Panel (E)</strong> of <a href="#fig-classical-eq" class="quarto-xref">Figure&nbsp;1</a>, which embodies the Quantity Theory of Money (<span class="math inline">\(MV = PQ\)</span>). Projecting the fixed full-employment output (<span class="math inline">\(Q\)</span>) rightward from <strong>Panel (B)</strong> onto the rectangular hyperbola representing a given stock of nominal money supply (<span class="math inline">\(M\)</span>) and constant velocity (<span class="math inline">\(V\)</span>) pins down the equilibrium general price level (<span class="math inline">\(P\)</span>) at point <span class="math inline">\(M\)</span>. Finally, projecting this equilibrium price level downward into <strong>Panel (D)</strong> connects it with the equilibrium real wage ratio (<span class="math inline">\(W/P\)</span>) established earlier in the labor market. Along the ray extending from the origin with slope <span class="math inline">\(W/P\)</span>, the equilibrium price level uniquely determines the nominal money wage (<span class="math inline">\(W\)</span>), ensuring that nominal wages move strictly in proportion to the price level so that real employment and output remain undisturbed.</p>
 </section>
 </section>
 

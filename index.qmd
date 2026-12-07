@@ -12,6 +12,7 @@ format:
 
 ## Classical General Equilibrium Model
 
+::: {#fig-classical-eq}
 ```{=html}
 <div class="tex2jax_ignore" style="text-align: center; overflow-x: auto; padding: 10px;">
 <script type="text/tikz">
@@ -67,7 +68,7 @@ format:
 \end{scope}
 \draw[dashproj] (1.8,5.6) -- (1.8,8.6);
 
-% PANEL (E): MIDDLE-RIGHT - MONEY MARKET (Smooth curve replacement for MV hyperbola)
+% PANEL (E): MIDDLE-RIGHT - MONEY MARKET
 \begin{scope}[shift={(6.4,3.8)}]
     \draw[axis] (0,0) -- (0,2.7) node[above] {$Q$};
     \draw[axis] (0,0) -- (3.8,0) node[right] {$P$};
@@ -99,13 +100,27 @@ format:
 </div>
 
 <script>
-const l = document.createElement('link');
-l.rel = 'stylesheet';
-l.href = 'https://tikzjax.' + 'com/v1/fonts.css';
-document.head.appendChild(l);
+if (!window.tikzJaxLoaded) {
+  window.tikzJaxLoaded = true;
+  const l = document.createElement('link');
+  l.rel = 'stylesheet';
+  l.href = 'https://tikzjax.' + 'com/v1/fonts.css';
+  document.head.appendChild(l);
 
-const s = document.createElement('script');
-s.src = 'https://tikzjax.' + 'com/v1/tikzjax.js';
-document.body.appendChild(s);
+  const s = document.createElement('script');
+  s.src = 'https://tikzjax.' + 'com/v1/tikzjax.js';
+  document.body.appendChild(s);
+}
 </script>
 ```
+
+Classical General Equilibrium Model: Real and Monetary Sector Determination
+:::
+
+The five-panel diagram in @fig-classical-eq illustrates the **Classical General Equilibrium Model**, capturing the core neoclassical dichotomy between the real and monetary sectors of an economy. In this framework, real macroeconomic variables—namely employment, aggregate output, the real wage, and the real interest rate—are determined entirely on the supply side through perfectly flexible prices and wages, while nominal variables such as the general price level and the nominal wage are determined independently by the money supply.
+
+The determination of real equilibrium begins in the labor market, depicted in **Panel (C)** of @fig-classical-eq, where the demand for labor ($D_L$) slopes downward in accordance with the diminishing marginal product of labor, and the supply of labor ($S_L$) slopes upward as workers trade off leisure for higher real purchasing power. Because nominal wages and prices adjust instantaneously, the market clears at point $E$, establishing the equilibrium real wage ($W/P$) and full-employment labor input ($N_F$). Projecting this full-employment level upward into **Panel (B)** along the short-run aggregate production function, $Q = f(N)$, yields the economy's full-employment level of real output ($Q$) at point $E$. This output level is entirely supply-determined and invariant to fluctuations in aggregate demand.
+
+Once full-employment output is fixed, the goods market in **Panel (A)** of @fig-classical-eq establishes equilibrium between desired saving ($S$) and desired investment ($I$). Here, saving is an increasing function of the real interest rate ($r$) due to intertemporal substitution, whereas investment is a decreasing function of the real interest rate because higher borrowing costs reduce the profitability of marginal capital projects. The intersection of the $S$ and $I$ schedules at point $E$ determines the equilibrium real interest rate ($r$) that ensures total output is fully absorbed without excess demand or unsold inventories.
+
+The transition from the real sector to the nominal sector occurs in the money market, shown in **Panel (E)** of @fig-classical-eq, which embodies the Quantity Theory of Money ($MV = PQ$). Projecting the fixed full-employment output ($Q$) rightward from **Panel (B)** onto the rectangular hyperbola representing a given stock of nominal money supply ($M$) and constant velocity ($V$) pins down the equilibrium general price level ($P$) at point $M$. Finally, projecting this equilibrium price level downward into **Panel (D)** connects it with the equilibrium real wage ratio ($W/P$) established earlier in the labor market. Along the ray extending from the origin with slope $W/P$, the equilibrium price level uniquely determines the nominal money wage ($W$), ensuring that nominal wages move strictly in proportion to the price level so that real employment and output remain undisturbed.
