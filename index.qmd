@@ -1,0 +1,10 @@
+---
+title: "Advanced Macroeconomics"
+author: "Dr. Akash Kumar Baikar"
+format:
+  dashboard:
+    theme: flatly
+---
+
+# Introduction
+
