@@ -62,7 +62,7 @@ async function sendMessage() {
     });
 
     const data = await response.json();
-    const rawText = data.textResponse || 'No matching information found in your uploaded documents.';
+    const rawText = data.textResponse || data.error || JSON.stringify(data);
 
     const mermaidMatch = rawText.match(/```mermaid\s*([\s\(\S\)]*?)```/);
     const cleanText = rawText.replace(/```mermaid[\s\(\S\)]*?```/g, '').trim();
