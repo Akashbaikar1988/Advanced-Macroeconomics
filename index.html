@@ -155,7 +155,7 @@ Strict Mermaid formatting rules:
       await mermaid.run({ nodes: [graphDiv] });
     }
   } catch (err) {
-    botMsg.innerHTML = `<span style="color:red;"><strong>Connection Error:</strong> Could not reach Computer A. Check that cloudflared and Ollama are running.</span>`;
+    botMsg.innerHTML = `<span style="color:red;"><strong>Connection Error:</strong> Could not reach</span>`;
   }
   log.scrollTop = log.scrollHeight;
 }
@@ -168,7 +168,7 @@ Strict Mermaid formatting rules:
 
 <div id="ollama-chat" style="display: flex; flex-direction: column; height: 80vh; border: 1px solid #ddd; border-radius: 8px; padding: 12px; background: #ffffff;" class="html-fill-item html-fill-container">
   <div id="chat-log" style="flex: 1; overflow-y: auto; margin-bottom: 12px; font-family: sans-serif; font-size: 14px; line-height: 1.5;" class="html-fill-item html-fill-container">
-    <p style="color: #555;"><em>Ask an economics question (e.g., "Explain how an interest rate hike affects inflation and draw a diagram").</em></p>
+    <p style="color: #555;"><em>Ask</em></p>
   </div>
   
   <div style="display: flex; gap: 8px;" class="html-fill-item html-fill-container">
@@ -181,7 +181,7 @@ Strict Mermaid formatting rules:
 
 <script>
 // PASTE YOUR .trycloudflare.com URL BELOW (keep /api/chat at the end)
-const OLLAMA_URL = 'https://pop-os.<tail1bfaed>.ts.net/api/chat';
+const OLLAMA_URL = 'https://pop-os.tail1bfaed.ts.net/api/chat';
 const MODEL_NAME = 'gemma3:4b';
 
 async function sendMessage() {
