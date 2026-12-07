@@ -82,9 +82,165 @@ ul.task-list li input[type="checkbox"] {
 </header>
 <div class="page-layout-custom quarto-dashboard-content bslib-gap-spacing html-fill-container bslib-page-fill quarto-dashboard-pages" id="quarto-document-content" tabindex="-1" role="main">  
 
+<script src="https://jsdelivr.net"></script>
+<script>mermaid.initialize({ startOnLoad: false, theme: 'default' });</script>
+
+<div id="ollama-chat" style="display: flex; flex-direction: column; height: 80vh; border: 1px solid #ddd; border-radius: 8px; padding: 12px; background: #ffffff;" class="bslib-grid-item html-fill-item">
+  <div id="chat-log" style="flex: 1; overflow-y: auto; margin-bottom: 12px; font-family: sans-serif; font-size: 14px; line-height: 1.5;">
+    <p style="color: #555;"><em>Ask an economics question (e.g., "Explain how an interest rate hike affects inflation and draw a diagram").</em></p>
+  </div>
+  
+  <div style="display: flex; gap: 8px;">
+    <input id="chat-input" type="text" placeholder="Ask Gemma 3..." onkeypress="if(event.key==='Enter') sendMessage()" style="flex: 1; padding: 10px; border-radius: 4px; border: 1px solid #ccc;">
+    <button onclick="sendMessage()" style="padding: 10px 18px; border-radius: 4px; background: #0d6efd; color: white; border: none; cursor: pointer; font-weight: bold;">
+      Send
+    </button>
+  </div>
+</div>
+
+<script>
+// PASTE YOUR .trycloudflare.com URL BELOW (keep /api/chat at the end)
+const OLLAMA_URL = 'YOUR_TUNNEL_URL_HERE/api/chat';
+const MODEL_NAME = 'gemma3:4b';
+
+async function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const log = document.getElementById('chat-log');
+  const prompt = input.value.trim();
+  if (!prompt) return;
+
+  log.innerHTML += `<div style="margin-bottom: 10px; padding: 8px; background: #e9f2ff; border-radius: 6px;"><strong>You:</strong> \${prompt}</div>`;
+  input.value = '';
+
+  const botMsg = document.createElement('div');
+  botMsg.style.cssText = "margin-bottom: 12px; padding: 10px; background: #f8f9fa; border-radius: 6px; border: 1px solid #eee;";
+  botMsg.innerHTML = `<strong>Gemma 3:</strong> <em>Thinking & drawing...</em>`;
+  log.appendChild(botMsg);
+  log.scrollTop = log.scrollHeight;
+
+  const systemPrompt = `You are an expert economics assistant. 
+When explaining economic mechanisms, policy transmission, or causal chains, ALWAYS include a valid Mermaid.js diagram inside a \`\`\`mermaid code block.
+Strict Mermaid formatting rules:
+- Start with 'graph TD' (top-down) or 'graph LR' (left-right).
+- Keep node text simple. NEVER use parentheses (), quotes, or special symbols inside node labels. Example: A[Interest Rate Hike] --> B[Lower Investment]`;
+
+  try {
+    const response = await fetch(OLLAMA_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: MODEL_NAME,
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: prompt }
+        ],
+        stream: false
+      })
+    });
+
+    const data = await response.json();
+    const rawText = data.message.content;
+
+    const mermaidMatch = rawText.match(/```mermaid\s*([\s\S]*?)```/);
+    const cleanText = rawText.replace(/```mermaid[\s\S]*?```/g, '').trim();
+
+    botMsg.innerHTML = `<div><strong>Gemma 3:</strong><br>${cleanText.replace(/\n/g, '<br>')}</div>`;
+
+    if (mermaidMatch) {
+      const graphDiv = document.createElement('div');
+      graphDiv.className = 'mermaid';
+      graphDiv.style.marginTop = '12px';
+      graphDiv.textContent = mermaidMatch[1].trim();
+      botMsg.appendChild(graphDiv);
+      await mermaid.run({ nodes: [graphDiv] });
+    }
+  } catch (err) {
+    botMsg.innerHTML = `<span style="color:red;"><strong>Connection Error:</strong> Could not reach Computer A. Check that cloudflared and Ollama are running.</span>`;
+  }
+  log.scrollTop = log.scrollHeight;
+}
+</script>
 <div class="bslib-grid-item html-fill-item tab-content bslib-grid" data-layout="fill" style="display: grid; grid-template-rows: minmax(3em, 1fr); grid-auto-columns: minmax(0, 1fr);">
 <div id="introduction" class="dashboard-page tab-pane show active html-fill-item html-fill-container" data-orientation="rows" aria-labelledby="tab-introduction">
-<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: ; grid-auto-columns: minmax(0, 1fr);">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: minmax(3em, 1fr) minmax(3em, 1fr) minmax(3em, 1fr) minmax(3em, 1fr); grid-auto-columns: minmax(0, 1fr);">
+<script src="https://jsdelivr.net"></script>
+<script>mermaid.initialize({ startOnLoad: false, theme: 'default' });</script>
+
+<div id="ollama-chat" style="display: flex; flex-direction: column; height: 80vh; border: 1px solid #ddd; border-radius: 8px; padding: 12px; background: #ffffff;" class="html-fill-item html-fill-container">
+  <div id="chat-log" style="flex: 1; overflow-y: auto; margin-bottom: 12px; font-family: sans-serif; font-size: 14px; line-height: 1.5;" class="html-fill-item html-fill-container">
+    <p style="color: #555;"><em>Ask an economics question (e.g., "Explain how an interest rate hike affects inflation and draw a diagram").</em></p>
+  </div>
+  
+  <div style="display: flex; gap: 8px;" class="html-fill-item html-fill-container">
+    <input id="chat-input" type="text" placeholder="Ask Gemma 3..." onkeypress="if(event.key==='Enter') sendMessage()" style="flex: 1; padding: 10px; border-radius: 4px; border: 1px solid #ccc;">
+    <button onclick="sendMessage()" style="padding: 10px 18px; border-radius: 4px; background: #0d6efd; color: white; border: none; cursor: pointer; font-weight: bold;">
+      Send
+    </button>
+  </div>
+</div>
+
+<script>
+// PASTE YOUR .trycloudflare.com URL BELOW (keep /api/chat at the end)
+const OLLAMA_URL = 'YOUR_TUNNEL_URL_HERE/api/chat';
+const MODEL_NAME = 'gemma3:4b';
+
+async function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const log = document.getElementById('chat-log');
+  const prompt = input.value.trim();
+  if (!prompt) return;
+
+  log.innerHTML += `<div style="margin-bottom: 10px; padding: 8px; background: #e9f2ff; border-radius: 6px;"><strong>You:</strong> \${prompt}</div>`;
+  input.value = '';
+
+  const botMsg = document.createElement('div');
+  botMsg.style.cssText = "margin-bottom: 12px; padding: 10px; background: #f8f9fa; border-radius: 6px; border: 1px solid #eee;";
+  botMsg.innerHTML = `<strong>Gemma 3:</strong> <em>Thinking & drawing...</em>`;
+  log.appendChild(botMsg);
+  log.scrollTop = log.scrollHeight;
+
+  const systemPrompt = `You are an expert economics assistant. 
+When explaining economic mechanisms, policy transmission, or causal chains, ALWAYS include a valid Mermaid.js diagram inside a \`\`\`mermaid code block.
+Strict Mermaid formatting rules:
+- Start with 'graph TD' (top-down) or 'graph LR' (left-right).
+- Keep node text simple. NEVER use parentheses (), quotes, or special symbols inside node labels. Example: A[Interest Rate Hike] --> B[Lower Investment]`;
+
+  try {
+    const response = await fetch(OLLAMA_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: MODEL_NAME,
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: prompt }
+        ],
+        stream: false
+      })
+    });
+
+    const data = await response.json();
+    const rawText = data.message.content;
+
+    const mermaidMatch = rawText.match(/```mermaid\s*([\s\S]*?)```/);
+    const cleanText = rawText.replace(/```mermaid[\s\S]*?```/g, '').trim();
+
+    botMsg.innerHTML = `<div><strong>Gemma 3:</strong><br>${cleanText.replace(/\n/g, '<br>')}</div>`;
+
+    if (mermaidMatch) {
+      const graphDiv = document.createElement('div');
+      graphDiv.className = 'mermaid';
+      graphDiv.style.marginTop = '12px';
+      graphDiv.textContent = mermaidMatch[1].trim();
+      botMsg.appendChild(graphDiv);
+      await mermaid.run({ nodes: [graphDiv] });
+    }
+  } catch (err) {
+    botMsg.innerHTML = `<span style="color:red;"><strong>Connection Error:</strong> Could not reach Computer A. Check that cloudflared and Ollama are running.</span>`;
+  }
+  log.scrollTop = log.scrollHeight;
+}
+</script>
 <div id="3ade8a4a-fb1d-4a6c-8409-ac45482d5fc9" class="hidden html-fill-item html-fill-container">
 
 </div>
