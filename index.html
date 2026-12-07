@@ -102,9 +102,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 
 <script>
-// PASTE YOUR .trycloudflare.com URL BELOW (keep /api/chat at the end)
-const OLLAMA_URL = 'https://pop-os.tail1bfaed.ts.net/api/chat';
-const MODEL_NAME = 'gemma3:4b';
+const RAG_API_URL = 'https://pop-os.tail1bfaed.ts.net/api/v1/workspace/economics/chat';
+const API_KEY = 'Y46C2N1-RD14Z9R-M1YPMP8-Y4DE0PR';
 
 async function sendMessage() {
   const input = document.getElementById('chat-input');
@@ -112,42 +111,42 @@ async function sendMessage() {
   const prompt = input.value.trim();
   if (!prompt) return;
 
-  log.innerHTML += `<div style="margin-bottom: 10px; padding: 8px; background: #e9f2ff; border-radius: 6px;"><strong>You:</strong> \${prompt}</div>`;
+  log.innerHTML += `<div style="margin-bottom: 10px; padding: 8px; background: #e9f2ff; border-radius: 6px;"><strong>You:</strong> ${prompt}</div>`;
   input.value = '';
 
   const botMsg = document.createElement('div');
   botMsg.style.cssText = "margin-bottom: 12px; padding: 10px; background: #f8f9fa; border-radius: 6px; border: 1px solid #eee;";
-  botMsg.innerHTML = `<strong>Gemma 3:</strong> <em>Thinking & drawing...</em>`;
+  botMsg.innerHTML = `<strong>Gemma 3 (RAG):</strong> <em>Searching your documents...</em>`;
   log.appendChild(botMsg);
   log.scrollTop = log.scrollHeight;
 
-  const systemPrompt = `You are an expert economics assistant. 
-When explaining economic mechanisms, policy transmission, or causal chains, ALWAYS include a valid Mermaid.js diagram inside a \`\`\`mermaid code block.
-Strict Mermaid formatting rules:
-- Start with 'graph TD' (top-down) or 'graph LR' (left-right).
-- Keep node text simple. NEVER use parentheses (), quotes, or special symbols inside node labels. Example: A[Interest Rate Hike] --> B[Lower Investment]`;
-
   try {
-    const response = await fetch(OLLAMA_URL, {
+    const response = await fetch(RAG_API_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${API_KEY}`
+      },
       body: JSON.stringify({
-        model: MODEL_NAME,
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: prompt }
-        ],
-        stream: false
+        message: prompt,
+        mode: 'query'
       })
     });
 
     const data = await response.json();
-    const rawText = data.message.content;
+    const rawText = data.textResponse || 'No matching information found in your uploaded documents.';
 
-    const mermaidMatch = rawText.match(/```mermaid\s*([\s\S]*?)```/);
-    const cleanText = rawText.replace(/```mermaid[\s\S]*?```/g, '').trim();
+    const mermaidMatch = rawText.match(/```mermaid\s*([\s\(\S\)]*?)```/);
+    const cleanText = rawText.replace(/```mermaid[\s\(\S\)]*?```/g, '').trim();
 
-    botMsg.innerHTML = `<div><strong>Gemma 3:</strong><br>${cleanText.replace(/\n/g, '<br>')}</div>`;
+    let htmlOutput = `<div><strong>Gemma 3 (RAG):</strong><br>${cleanText.replace(/\n/g, '<br>')}</div>`;
+
+    if (data.sources && data.sources.length > 0) {
+      const docNames = [...new Set(data.sources.map(s => s.title))].join(', ');
+      htmlOutput += `<div style="margin-top: 8px; font-size: 12px; color: #555;"><strong>Sources:</strong> ${docNames}</div>`;
+    }
+
+    botMsg.innerHTML = htmlOutput;
 
     if (mermaidMatch) {
       const graphDiv = document.createElement('div');
@@ -158,11 +157,12 @@ Strict Mermaid formatting rules:
       await mermaid.run({ nodes: [graphDiv] });
     }
   } catch (err) {
-    botMsg.innerHTML = `<span style="color:red;"><strong>Connection Error:</strong> Could not reach Computer A. Check that cloudflared and Ollama are running.</span>`;
+    botMsg.innerHTML = `<span style="color:red;"><strong>Connection Error:</strong> Make sure AnythingLLM is open on Computer A and Tailscale Funnel is running.</span>`;
   }
   log.scrollTop = log.scrollHeight;
 }
 </script>
+
 <div id="3ade8a4a-fb1d-4a6c-8409-ac45482d5fc9" class="hidden html-fill-item html-fill-container">
 
 </div>
