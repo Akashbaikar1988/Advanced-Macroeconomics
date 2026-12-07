@@ -10,7 +10,7 @@ format:
 # Introduction
 
 ```{=html}
-<script src="https://jsdelivr.net"></script>
+<script src="https://unpkg.com"></script>
 <script>mermaid.initialize({ startOnLoad: false, theme: 'default' });</script>
 
 <div id="ollama-chat" style="display: flex; flex-direction: column; height: 80vh; border: 1px solid #ddd; border-radius: 8px; padding: 12px; background: #ffffff;">
