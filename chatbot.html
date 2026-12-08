@@ -6,10 +6,10 @@
 
 <!-- Pop-Up Chat Window -->
 <div id="econ-chat-popup" 
-     style="display: none; flex-direction: column; position: fixed; bottom: 85px; right: 24px; width: 420px; max-width: 92vw; height: 540px; max-height: 78vh; z-index: 9999; background: #ffffff; border: 1px solid #ddd; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.22); overflow: hidden; font-family: sans-serif;">
+     style="display: none; flex-direction: column; position: fixed; bottom: 85px; right: 24px; width: 420px; max-width: 92vw; height: 550px; max-height: 80vh; z-index: 9999; background: #ffffff; border: 1px solid #ddd; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.22); overflow: hidden; font-family: sans-serif;">
   
   <div style="background: #0d6efd; color: white; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
-    <strong style="font-size: 15px;">Econ AI Assistant</strong>
+    <strong style="font-size: 15px;">Econ AI Assistant (Vision + RAG)</strong>
     <div style="display: flex; align-items: center; gap: 10px;">
       <button onclick="clearChatHistory()" style="background: rgba(255,255,255,0.2); border: none; color: white; font-size: 12px; padding: 4px 10px; border-radius: 4px; cursor: pointer;">Clear</button>
       <button onclick="toggleEconChat()" style="background: transparent; border: none; color: white; font-size: 20px; line-height: 1; cursor: pointer;">&times;</button>
@@ -18,8 +18,23 @@
 
   <div id="chat-log" style="flex: 1; overflow-y: auto; padding: 12px; font-size: 14px; line-height: 1.5; background: #fdfdfd;"></div>
 
-  <div style="display: flex; gap: 6px; padding: 10px; border-top: 1px solid #eee; background: #fff;">
-    <input id="chat-input" type="text" placeholder="Ask anything..." 
+  <!-- Image Preview Bar -->
+  <div id="img-preview-bar" style="display: none; padding: 6px 10px; background: #f1f5f9; border-top: 1px solid #e2e8f0; align-items: center; justify-content: space-between; font-size: 12px;">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <img id="img-preview-thumb" src="" style="height: 36px; width: 36px; object-fit: cover; border-radius: 4px; border: 1px solid #ccc;" />
+      <span id="img-preview-name" style="color: #334155; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></span>
+    </div>
+    <button onclick="clearAttachedImage()" style="background: transparent; border: none; color: #dc2626; font-weight: bold; cursor: pointer; font-size: 15px;">&times;</button>
+  </div>
+
+  <!-- Input Area with Image Upload Button -->
+  <div style="display: flex; gap: 6px; padding: 10px; border-top: 1px solid #eee; background: #fff; align-items: center;">
+    <input id="chat-image-input" type="file" accept="image/*" style="display: none;" onchange="handleImageUpload(event)" />
+    <button onclick="document.getElementById('chat-image-input').click()" title="Upload an image or graph"
+            style="padding: 8px 11px; border-radius: 6px; background: #f1f5f9; border: 1px solid #ccc; cursor: pointer; font-size: 16px;">
+      🖼️
+    </button>
+    <input id="chat-input" type="text" placeholder="Ask or upload a graph..." 
            onkeypress="if(event.key==='Enter') sendMessage()"
            style="flex: 1; padding: 9px 12px; border-radius: 6px; border: 1px solid #ccc; font-size: 14px;" />
     <button onclick="sendMessage()" 
@@ -35,11 +50,37 @@ const RAG_API_URL = 'https://pop-os.tail1bfaed.ts.net/api/v1/workspace/economics
   const API_KEY = 'Y46C2N1-RD14Z9R-M1YPMP8-Y4DE0PR';
 const STORAGE_KEY = 'econ_rag_normal_chat_v1';
 
+let attachedImage = null; // Stores { name, mime, contentString }
+
 function toggleEconChat() {
   const popup = document.getElementById('econ-chat-popup');
   const isOpening = (popup.style.display === 'none' || popup.style.display === '');
   popup.style.display = isOpening ? 'flex' : 'none';
   if (isOpening) renderStoredHistory();
+}
+
+function handleImageUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    attachedImage = {
+      name: file.name,
+      mime: file.type,
+      contentString: e.target.result // Full data:image/...;base64,... string
+    };
+    document.getElementById('img-preview-thumb').src = e.target.result;
+    document.getElementById('img-preview-name').textContent = file.name;
+    document.getElementById('img-preview-bar').style.display = 'flex';
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearAttachedImage() {
+  attachedImage = null;
+  document.getElementById('chat-image-input').value = '';
+  document.getElementById('img-preview-bar').style.display = 'none';
 }
 
 function getHistory() {
@@ -49,8 +90,14 @@ function getHistory() {
 function saveMessage(entry) {
   const history = getHistory();
   history.push(entry);
-  if (history.length > 40) history.shift();
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+  if (history.length > 30) history.shift();
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+  } catch {
+    // If base64 image exceeds localStorage quota, store text-only fallback
+    entry.image = null;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+  }
 }
 
 function clearChatHistory() {
@@ -72,14 +119,17 @@ function renderStoredHistory() {
   const log = document.getElementById('chat-log');
   const history = getHistory();
   if (history.length === 0) {
-    log.innerHTML = `<p style="color: #555; margin-top: 0;"><em>Ask me anything!</em></p>`;
+    log.innerHTML = `<p style="color: #555; margin-top: 0;"><em>Ask a question or click 🖼️ to upload an economics graph/equation to analyze.</em></p>`;
     return;
   }
-  log.innerHTML = history.map(item =>
-    item.role === 'user'
-      ? `<div style="margin-bottom: 10px; padding: 8px 10px; background: #e9f2ff; border-radius: 8px;"><strong>You:</strong> ${item.text}</div>`
-      : `<div style="margin-bottom: 12px; padding: 10px; background: #f4f6f8; border-radius: 8px; border: 1px solid #e5e7eb;">${formatBotHtml(item.text, item.sources)}</div>`
-  ).join('');
+  log.innerHTML = history.map(item => {
+    if (item.role === 'user') {
+      const imgTag = item.image ? `<br><img src="${item.image}" style="max-width: 100%; max-height: 160px; border-radius: 6px; margin-top: 6px; border: 1px solid #ccc;" />` : '';
+      return `<div style="margin-bottom: 10px; padding: 8px 10px; background: #e9f2ff; border-radius: 8px;"><strong>You:</strong> ${item.text}${imgTag}</div>`;
+    } else {
+      return `<div style="margin-bottom: 12px; padding: 10px; background: #f4f6f8; border-radius: 8px; border: 1px solid #e5e7eb;">${formatBotHtml(item.text, item.sources)}</div>`;
+    }
+  }).join('');
   if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([log]);
   log.scrollTop = log.scrollHeight;
 }
@@ -89,20 +139,39 @@ document.addEventListener('DOMContentLoaded', renderStoredHistory);
 async function sendMessage() {
   const input = document.getElementById('chat-input');
   const log = document.getElementById('chat-log');
-  const prompt = input.value.trim();
-  if (!prompt) return;
+  const rawPrompt = input.value.trim();
+  if (!rawPrompt && !attachedImage) return;
+
+  const prompt = rawPrompt || 'Analyze this economics graph or equation in detail.';
+  const currentImg = attachedImage;
 
   if (getHistory().length === 0) log.innerHTML = '';
 
-  log.innerHTML += `<div style="margin-bottom: 10px; padding: 8px 10px; background: #e9f2ff; border-radius: 8px;"><strong>You:</strong> ${prompt}</div>`;
-  saveMessage({ role: 'user', text: prompt });
+  const imgHtml = currentImg ? `<br><img src="${currentImg.contentString}" style="max-width: 100%; max-height: 160px; border-radius: 6px; margin-top: 6px; border: 1px solid #ccc;" />` : '';
+  log.innerHTML += `<div style="margin-bottom: 10px; padding: 8px 10px; background: #e9f2ff; border-radius: 8px;"><strong>You:</strong> ${prompt}${imgHtml}</div>`;
+  
+  saveMessage({ role: 'user', text: prompt, image: currentImg ? currentImg.contentString : null });
   input.value = '';
+  clearAttachedImage();
 
   const botMsg = document.createElement('div');
   botMsg.style.cssText = "margin-bottom: 12px; padding: 10px; background: #f4f6f8; border-radius: 8px; border: 1px solid #e5e7eb;";
-  botMsg.innerHTML = `<strong>AI:</strong> <em>Thinking...</em>`;
+  botMsg.innerHTML = `<strong>AI:</strong> <em>${currentImg ? 'Analyzing image...' : 'Thinking...'}</em>`;
   log.appendChild(botMsg);
   log.scrollTop = log.scrollHeight;
+
+  const payload = {
+    message: prompt,
+    mode: 'chat'
+  };
+
+  if (currentImg) {
+    payload.attachments = [{
+      name: currentImg.name,
+      mime: currentImg.mime,
+      contentString: currentImg.contentString
+    }];
+  }
 
   try {
     const response = await fetch(RAG_API_URL, {
@@ -111,10 +180,7 @@ async function sendMessage() {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${API_KEY}`
       },
-      body: JSON.stringify({
-        message: prompt,
-        mode: 'chat'
-      })
+      body: JSON.stringify(payload)
     });
 
     const data = await response.json();
