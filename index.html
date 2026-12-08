@@ -43,35 +43,6 @@ ul.task-list li input[type="checkbox"] {
 <link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="index_files/libs/bootstrap/bootstrap-402dc50261e4fabab551790287b2b258.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -106,159 +77,15 @@ window.Quarto = {
 </header>
 
 
-<section id="introduction" class="level1">
-<h1>Introduction</h1>
-<section id="classical-general-equilibrium-model" class="level2">
-<h2 class="anchored" data-anchor-id="classical-general-equilibrium-model">Classical General Equilibrium Model</h2>
-<div id="fig-classical-eq" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-classical-eq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="tex2jax_ignore" style="text-align: center; overflow-x: auto; padding: 10px;">
-<script type="text/tikz">
-\begin{tikzpicture}[
-    >=stealth,
-    axis/.style={->, thick, black},
-    line/.style={thick, black},
-    solidproj/.style={semithick, black},
-    dashproj/.style={semithick, densely dashed, black},
-    every node/.style={font=\rmfamily\small}
-]
-% PANEL (C): BOTTOM-LEFT - LABOUR MARKET
-\begin{scope}[shift={(0,0)}]
-    \draw[axis] (0,0) -- (0,3.1);
-    \draw[axis] (0,0) -- (3.3,0) node[below, xshift=-2pt] {$N$};
-    \node[below left] at (0,0) {$O$};
-    \node[rotate=90, above] at (-0.65, 1.55) {Real Wage};
-    \node[below] at (1.5, -0.55) {Employment};
-    \node at (1.2, 2.95) {(C)};
-    \draw[line] (0.4,0.3) -- (3.2,2.7) node[right] {$S_L$};
-    \draw[line] (0.2,2.6) .. controls (1.2,2.1) and (2.1,1.3) .. (2.6,0.3) node[right, yshift=2pt] {$D_L$};
-    \draw[solidproj] (0,1.5) node[left] {$W/P$} -- (1.8,1.5);
-    \draw[solidproj] (1.8,0) node[below, xshift=3pt] {$N_F$} -- (1.8,1.5);
-    \node[right, xshift=2pt] at (1.8,1.5) {$E$};
-\end{scope}
 
-% PANEL (B): MIDDLE-LEFT - AGGREGATE PRODUCTION FUNCTION
-\begin{scope}[shift={(0,3.8)}]
-    \draw[axis] (0,0) -- (0,2.7);
-    \draw[axis] (0,0) -- (3.3,0);
-    \node[below left] at (0,0) {$O$};
-    \node[rotate=90, above] at (-0.65, 1.35) {Output};
-    \node at (1.2, 2.55) {(B)};
-    \draw[line] (0,0) .. controls (0.5,1.1) and (1.2,1.6) .. (2.6,1.95) node[right] {$Q=f(N)$};
-    \draw[solidproj] (0,1.8) node[left] {$Q$} -- (1.8,1.8);
-    \draw[solidproj] (1.8,0) node[below, xshift=3pt] {$N_F$} -- (1.8,1.8);
-    \node[above left, xshift=1pt, yshift=-1pt] at (1.8,1.8) {$E$};
-\end{scope}
-\draw[dashproj] (1.8,1.5) -- (1.8,3.8);
-
-% PANEL (A): TOP-LEFT - GOODS MARKET
-\begin{scope}[shift={(0,7.2)}]
-    \draw[axis] (0,0) -- (0,2.7);
-    \draw[axis] (0,0) -- (3.3,0) node[below, xshift=-4pt] {$S, I$};
-    \node[below left] at (0,0) {$O$};
-    \node[rotate=90, above] at (-0.65, 1.35) {Interest Rate};
-    \node at (1.2, 2.65) {(A)};
-    \draw[line] (0.5,0.3) -- (3.1,2.5) node[right] {$S$};
-    \draw[line] (0.6,2.5) -- (3.0,0.3) node[right] {$I$};
-    \draw[solidproj] (0,1.4) node[left] {$r$} -- (1.8,1.4);
-    \node[right, xshift=4pt] at (1.8,1.4) {$E$};
-    \node[below right, xshift=1pt] at (1.8,0) {$S=I$};
-\end{scope}
-\draw[dashproj] (1.8,5.6) -- (1.8,8.6);
-
-% PANEL (E): MIDDLE-RIGHT - MONEY MARKET
-\begin{scope}[shift={(6.4,3.8)}]
-    \draw[axis] (0,0) -- (0,2.7) node[above] {$Q$};
-    \draw[axis] (0,0) -- (3.8,0) node[right] {$P$};
-    \node[below left] at (0,0) {$O$};
-    \node[rotate=90, above] at (-0.45, 1.35) {Output};
-    \node at (3.4, 2.35) {(E)};
-    \draw[line] (0.62,2.61) .. controls (0.8,1.9) and (1.5,1.0) .. (3.2,0.51) node[right] {$MV$};
-    \draw[solidproj] (0,1.8) -- (0.9,1.8);
-    \draw[solidproj] (0.9,0) node[below, xshift=2pt] {$P$} -- (0.9,1.8);
-    \node[above right, xshift=1pt, yshift=-2pt] at (0.9,1.8) {$M$};
-\end{scope}
-\draw[dashproj] (1.8,5.6) -- (6.4,5.6);
-
-% PANEL (D): BOTTOM-RIGHT - MONEY WAGE DETERMINATION
-\begin{scope}[shift={(6.4,0)}]
-    \draw[axis] (0,0) -- (0,3.1);
-    \draw[axis] (0,0) -- (3.8,0) node[right] {$P$};
-    \node[below left] at (0,0) {$O$};
-    \node[rotate=90, align=center, above] at (-0.45, 1.55) {Nominal\\Wage};
-    \node[below] at (2.1, -0.25) {Price Level};
-    \node at (3.6, 2.15) {(D)};
-    \draw[line] (0,0) -- (2.25,3.0) node[right] {$W/P$};
-    \draw[solidproj] (0,1.2) node[left] {$W$} -- (0.9,1.2);
-    \draw[solidproj] (0.9,0) node[below, xshift=2pt] {$P$} -- (0.9,1.2);
-\end{scope}
-\draw[dashproj] (7.3,3.8) -- (7.3,1.2);
-\end{tikzpicture}
-</script>
-</div>
-
-<script>
-if (!window.tikzJaxLoaded) {
-  window.tikzJaxLoaded = true;
-  const l = document.createElement('link');
-  l.rel = 'stylesheet';
-  l.href = 'https://tikzjax.' + 'com/v1/fonts.css';
-  document.head.appendChild(l);
-
-  const s = document.createElement('script');
-  s.src = 'https://tikzjax.' + 'com/v1/tikzjax.js';
-  document.body.appendChild(s);
-}
-</script>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-classical-eq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Classical General Equilibrium Model: Real and Monetary Sector Determination
-</figcaption>
-</figure>
-</div>
-<p>The five-panel diagram in <a href="#fig-classical-eq" class="quarto-xref">Figure&nbsp;1</a> illustrates the <strong>Classical General Equilibrium Model</strong>, capturing the core neoclassical dichotomy between the real and monetary sectors of an economy. In this framework, real macroeconomic variables—namely employment, aggregate output, the real wage, and the real interest rate—are determined entirely on the supply side through perfectly flexible prices and wages, while nominal variables such as the general price level and the nominal wage are determined independently by the money supply.</p>
-<p>The determination of real equilibrium begins in the labor market, depicted in <strong>Panel (C)</strong> of <a href="#fig-classical-eq" class="quarto-xref">Figure&nbsp;1</a>, where the demand for labor (<span class="math inline">\(D_L\)</span>) slopes downward in accordance with the diminishing marginal product of labor, and the supply of labor (<span class="math inline">\(S_L\)</span>) slopes upward as workers trade off leisure for higher real purchasing power. Because nominal wages and prices adjust instantaneously, the market clears at point <span class="math inline">\(E\)</span>, establishing the equilibrium real wage (<span class="math inline">\(W/P\)</span>) and full-employment labor input (<span class="math inline">\(N_F\)</span>). Projecting this full-employment level upward into <strong>Panel (B)</strong> along the short-run aggregate production function, <span class="math inline">\(Q = f(N)\)</span>, yields the economy’s full-employment level of real output (<span class="math inline">\(Q\)</span>) at point <span class="math inline">\(E\)</span>. This output level is entirely supply-determined and invariant to fluctuations in aggregate demand.</p>
-<p>Once full-employment output is fixed, the goods market in <strong>Panel (A)</strong> of <a href="#fig-classical-eq" class="quarto-xref">Figure&nbsp;1</a> establishes equilibrium between desired saving (<span class="math inline">\(S\)</span>) and desired investment (<span class="math inline">\(I\)</span>). Here, saving is an increasing function of the real interest rate (<span class="math inline">\(r\)</span>) due to intertemporal substitution, whereas investment is a decreasing function of the real interest rate because higher borrowing costs reduce the profitability of marginal capital projects. The intersection of the <span class="math inline">\(S\)</span> and <span class="math inline">\(I\)</span> schedules at point <span class="math inline">\(E\)</span> determines the equilibrium real interest rate (<span class="math inline">\(r\)</span>) that ensures total output is fully absorbed without excess demand or unsold inventories.</p>
-<p>The transition from the real sector to the nominal sector occurs in the money market, shown in <strong>Panel (E)</strong> of <a href="#fig-classical-eq" class="quarto-xref">Figure&nbsp;1</a>, which embodies the Quantity Theory of Money (<span class="math inline">\(MV = PQ\)</span>). Projecting the fixed full-employment output (<span class="math inline">\(Q\)</span>) rightward from <strong>Panel (B)</strong> onto the rectangular hyperbola representing a given stock of nominal money supply (<span class="math inline">\(M\)</span>) and constant velocity (<span class="math inline">\(V\)</span>) pins down the equilibrium general price level (<span class="math inline">\(P\)</span>) at point <span class="math inline">\(M\)</span>. Finally, projecting this equilibrium price level downward into <strong>Panel (D)</strong> connects it with the equilibrium real wage ratio (<span class="math inline">\(W/P\)</span>) established earlier in the labor market. Along the ray extending from the origin with slope <span class="math inline">\(W/P\)</span>, the equilibrium price level uniquely determines the nominal money wage (<span class="math inline">\(W\)</span>), ensuring that nominal wages move strictly in proportion to the price level so that real employment and output remain undisturbed.</p>
-</section>
-<section id="diagram-classical-general-equilibrium-model" class="level2">
-<h2 class="anchored" data-anchor-id="diagram-classical-general-equilibrium-model">Diagram: Classical General Equilibrium Model</h2>
-<p>Keywords: classical model, labor market, real wage, full employment, production function, saving and investment, quantity theory of money, MV=PQ, nominal wage. Description: Five-panel diagram showing equilibrium in the labor market (Panel C), aggregate production function Q=f(N) (Panel B), goods market saving and investment (Panel A), money market MV hyperbola (Panel E), and nominal wage determination W/P (Panel D). Image Tag: <img src="Classical_Equilibrium_output_employment.png" alt="Classical General Equilibrium Model" style="max-width:100%; border-radius:6px; margin-top:8px; border:1px solid #ddd;"></p>
-</section>
-</section>
 
 </main>
 <!-- /main column -->
-<script>
-
-// Load Mermaid & Plotly dynamically so copy-paste never strips the URL path
-
-['mermaid@10/dist/mermaid.min.js', 'plotly.js-dist-min@2.32.0/plotly.min.js'].forEach(pkg => {
-
-  const s = document.createElement('script');
-
-  s.src = 'https://unpkg.' + 'com/' + pkg;
-
-  if (pkg.startsWith('mermaid')) {
-
-    s.onload = () => mermaid.initialize({ startOnLoad: false, theme: 'default' });
-
-  }
-
-  document.head.appendChild(s);
-
-});
-
-</script>
-
-
-
 <!-- Floating Chat Toggle Button -->
 
 <button id="chat-toggle-btn" onclick="toggleEconChat()" style="position: fixed; bottom: 24px; right: 24px; z-index: 9999; background: #0d6efd; color: white; border: none; border-radius: 50px; padding: 14px 22px; font-size: 15px; font-weight: bold; box-shadow: 0 4px 14px rgba(0,0,0,0.25); cursor: pointer; display: flex; align-items: center; gap: 8px;">
 
-  💬 Ask Econ AI
+  💬 Ask AI
 
 </button>
 
@@ -266,31 +93,33 @@ Figure&nbsp;1: Classical General Equilibrium Model: Real and Monetary Sector Det
 
 <!-- Pop-Up Chat Window -->
 
-<div id="econ-chat-popup" style="display: none; flex-direction: column; position: fixed; bottom: 85px; right: 24px; width: 440px; max-width: 92vw; height: 560px; max-height: 80vh; z-index: 9999; background: #ffffff; border: 1px solid #ddd; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.22); overflow: hidden; font-family: sans-serif;">
+<div id="econ-chat-popup" style="display: none; flex-direction: column; position: fixed; bottom: 85px; right: 24px; width: 420px; max-width: 92vw; height: 540px; max-height: 78vh; z-index: 9999; background: #ffffff; border: 1px solid #ddd; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.22); overflow: hidden; font-family: sans-serif;">
 
   
 
   <div style="background: #0d6efd; color: white; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
 
-    <strong style="font-size: 15px;">Economist AI Assistant (Gemma 3)</strong>
+    <strong style="font-size: 15px;">AI Assistant</strong>
 
-    <button onclick="toggleEconChat()" style="background: transparent; border: none; color: white; font-size: 20px; line-height: 1; cursor: pointer;">×</button>
+    <div style="display: flex; align-items: center; gap: 10px;">
 
-  </div>
+      <button onclick="clearChatHistory()" style="background: rgba(255,255,255,0.2); border: none; color: white; font-size: 12px; padding: 4px 10px; border-radius: 4px; cursor: pointer;">Clear</button>
 
+      <button onclick="toggleEconChat()" style="background: transparent; border: none; color: white; font-size: 20px; line-height: 1; cursor: pointer;">×</button>
 
-
-  <div id="chat-log" style="flex: 1; overflow-y: auto; padding: 12px; font-size: 14px; line-height: 1.5; background: #fdfdfd;">
-
-    <p style="color: #555; margin-top: 0;"><em>Ask a question from your uploaded economics PDFs &amp; LaTeX files.</em></p>
+    </div>
 
   </div>
+
+
+
+  <div id="chat-log" style="flex: 1; overflow-y: auto; padding: 12px; font-size: 14px; line-height: 1.5; background: #fdfdfd;"></div>
 
 
 
   <div style="display: flex; gap: 6px; padding: 10px; border-top: 1px solid #eee; background: #fff;">
 
-    <input id="chat-input" type="text" placeholder="Ask a question..." onkeypress="if(event.key==='Enter') sendMessage()" style="flex: 1; padding: 9px 12px; border-radius: 6px; border: 1px solid #ccc; font-size: 14px;">
+    <input id="chat-input" type="text" placeholder="Ask anything..." onkeypress="if(event.key==='Enter') sendMessage()" style="flex: 1; padding: 9px 12px; border-radius: 6px; border: 1px solid #ccc; font-size: 14px;">
 
     <button onclick="sendMessage()" style="padding: 9px 16px; border-radius: 6px; background: #0d6efd; color: white; border: none; cursor: pointer; font-weight: bold;">
 
@@ -306,9 +135,9 @@ Figure&nbsp;1: Classical General Equilibrium Model: Real and Monetary Sector Det
 
 <script>
 
-const RAG_API_URL = 'https://pop-os.tail1bfaed.ts.net/api/v1/workspace/economics/chat';
+  const RAG_API_URL = 'https://pop-os.tail1bfaed.ts.net/api/v1/workspace/economics/chat';
 
-const API_KEY = 'Y46C2N1-RD14Z9R-M1YPMP8-Y4DE0PR';
+  const API_KEY = 'Y46C2N1-RD14Z9R-M1YPMP8-Y4DE0PR';
 
 
 
@@ -320,151 +149,75 @@ function toggleEconChat() {
 
   popup.style.display = isOpening ? 'flex' : 'none';
 
-  if (isOpening) {
-
-    renderStoredHistory();
-
-  }
+  if (isOpening) renderStoredHistory();
 
 }
 
 
 
-function cleanMermaidSyntax(code) {
+function getHistory() {
 
-  return code
-
-    .split('(').join(' ')
-
-    .split(')').join('')
-
-    .split('"').join('')
-
-    .split(':').join(' -')
-
-    .replace(/ +/g, ' ')
-
-    .trim();
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; }
 
 }
 
 
 
-async function renderBotBubble(container, rawText, sources) {
+function saveMessage(entry) {
 
-  const mRes = extractBlock(rawText, 'mermaid');
+  const history = getHistory();
 
-  const pRes = extractBlock(mRes.clean, 'plotly');
+  history.push(entry);
 
+  if (history.length > 40) history.shift();
 
-
-  let htmlOutput = `<div><strong>Gemma 3 (RAG):</strong><br>${pRes.clean.replace(/\n/g, '<br>')}</div>`;
-
-
-
-  if (sources && sources.length > 0) {
-
-    const docNames = [...new Set(sources.map(s => s.title))].join(', ');
-
-    htmlOutput += `<div style="margin-top: 8px; font-size: 11px; color: #555;"><strong>Sources:</strong> ${docNames}</div>`;
-
-  }
-
-
-
-  container.innerHTML = htmlOutput;
-
-
-
-  if (window.MathJax && MathJax.typesetPromise) {
-
-    MathJax.typesetPromise([container]);
-
-  }
-
-
-
-  if (mRes.code && typeof mermaid !== 'undefined') {
-
-    const graphDiv = document.createElement('div');
-
-    graphDiv.style.cssText = "margin-top: 10px; padding: 8px; background: #fff; border: 1px solid #ddd; border-radius: 6px; overflow-x: auto;";
-
-    container.appendChild(graphDiv);
-
-
-
-    const safeCode = cleanMermaidSyntax(mRes.code);
-
-    try {
-
-      const uniqueId = 'm_' + Math.random().toString(36).slice(2, 9);
-
-      const { svg } = await mermaid.render(uniqueId, safeCode);
-
-      graphDiv.innerHTML = svg;
-
-    } catch (e) {
-
-      graphDiv.innerHTML = `<pre style="font-size:11px; color:#b00;">Flowchart error:\n${safeCode}</pre>`;
-
-    }
-
-  }
-
-
-
-  if (pRes.code && typeof Plotly !== 'undefined') {
-
-    const plotDiv = document.createElement('div');
-
-    plotDiv.style.cssText = "margin-top: 10px; width: 100%; height: 280px; background: #fff; border: 1px solid #ddd; border-radius: 6px;";
-
-    container.appendChild(plotDiv);
-
-    try {
-
-      const fig = JSON.parse(pRes.code);
-
-      fig.layout = Object.assign({ margin: { t: 35, r: 15, b: 40, l: 45 }, showlegend: true }, fig.layout);
-
-      Plotly.newPlot(plotDiv, fig.data, fig.layout, { responsive: true, displayModeBar: false });
-
-    } catch (e) {
-
-      plotDiv.innerHTML = `<pre style="font-size:11px; color:#b00;">Graph JSON error:\n${pRes.code}</pre>`;
-
-    }
-
-  }
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
 
 }
 
 
 
+function clearChatHistory() {
 
+  localStorage.removeItem(STORAGE_KEY);
 
-function extractBlock(text, lang) {
-
-  const startTag = '```' + lang;
-
-  const startIdx = text.toLowerCase().indexOf(startTag);
-
-  if (startIdx === -1) return { code: null, clean: text };
-
-  const codeStart = text.indexOf('\n', startIdx) + 1;
-
-  const endIdx = text.indexOf('```', codeStart);
-
-  if (endIdx === -1) return { code: null, clean: text };
-
-  const code = text.slice(codeStart, endIdx).trim();
-
-  const clean = (text.slice(0, startIdx) + text.slice(endIdx + 3)).trim();
-
-  return { code, clean };
+  renderStoredHistory();
 
 }
+
+
+
+function renderStoredHistory() {
+
+  const log = document.getElementById('chat-log');
+
+  const history = getHistory();
+
+  if (history.length === 0) {
+
+    log.innerHTML = `<p style="color: #555; margin-top: 0;"><em>Ask me anything!</em></p>`;
+
+    return;
+
+  }
+
+  log.innerHTML = history.map(item =>
+
+    item.role === 'user'
+
+      ? `<div style="margin-bottom: 10px; padding: 8px 10px; background: #e9f2ff; border-radius: 8px;"><strong>You:</strong> ${item.text}</div>`
+
+      : `<div style="margin-bottom: 12px; padding: 10px; background: #f4f6f8; border-radius: 8px; border: 1px solid #e5e7eb;"><strong>AI:</strong><br>${item.text.replace(/\n/g, '<br>')}</div>`
+
+  ).join('');
+
+  log.scrollTop = log.scrollHeight;
+
+}
+
+
+
+document.addEventListener('DOMContentLoaded', renderStoredHistory);
 
 
 
@@ -480,7 +233,13 @@ async function sendMessage() {
 
 
 
+  if (getHistory().length === 0) log.innerHTML = '';
+
+
+
   log.innerHTML += `<div style="margin-bottom: 10px; padding: 8px 10px; background: #e9f2ff; border-radius: 8px;"><strong>You:</strong> ${prompt}</div>`;
+
+  saveMessage({ role: 'user', text: prompt });
 
   input.value = '';
 
@@ -490,7 +249,7 @@ async function sendMessage() {
 
   botMsg.style.cssText = "margin-bottom: 12px; padding: 10px; background: #f4f6f8; border-radius: 8px; border: 1px solid #e5e7eb;";
 
-  botMsg.innerHTML = `<strong>Gemma 3 (RAG):</strong> <em>Searching documents...</em>`;
+  botMsg.innerHTML = `<strong>AI:</strong> <em>Thinking...</em>`;
 
   log.appendChild(botMsg);
 
@@ -498,29 +257,23 @@ async function sendMessage() {
 
 
 
-    const enhancedPrompt = `${prompt}
-
-
-
-[Formatting Instruction: Answer strictly using the uploaded documents. If the retrieved context includes an <img src="images/..."> tag relevant to the user's question, you MUST copy and include that exact <img ...> HTML tag in your response so the diagram displays.]`;
-
-
-
   try {
 
-    const response = await fetch(RAG_API_URL, {
+    const response = await fetch(OLLAMA_URL, {
 
       method: 'POST',
 
-      headers: {
+      headers: { 'Content-Type': 'application/json' },
 
-        'Content-Type': 'application/json',
+      body: JSON.stringify({
 
-        'Authorization': `Bearer ${API_KEY}`
+        model: MODEL_NAME,
 
-      },
+        messages: [{ role: 'user', content: prompt }],
 
-      body: JSON.stringify({ message: enhancedPrompt })
+        stream: false
+
+      })
 
     });
 
@@ -528,107 +281,15 @@ async function sendMessage() {
 
     const data = await response.json();
 
-    const rawText = data.textResponse || data.message || data.error || JSON.stringify(data);
+    const reply = (data.message && data.message.content) ? data.message.content : 'No response received.';
 
+    saveMessage({ role: 'bot', text: reply });
 
-
-    const mRes = extractBlock(rawText, 'mermaid');
-
-    const pRes = extractBlock(mRes.clean, 'plotly');
-
-
-
-    let htmlOutput = `<div><strong>Gemma 3 (RAG):</strong><br>${pRes.clean.replace(/\n/g, '<br>')}</div>`;
-
-
-
-    if (data.sources && data.sources.length > 0) {
-
-      const docNames = [...new Set(data.sources.map(s => s.title))].join(', ');
-
-      htmlOutput += `<div style="margin-top: 8px; font-size: 11px; color: #555;"><strong>Sources:</strong> ${docNames}</div>`;
-
-    }
-
-
-
-    botMsg.innerHTML = htmlOutput;
-
-
-
-    // Render MathJax equations if Quarto loaded MathJax
-
-    if (window.MathJax && MathJax.typesetPromise) {
-
-      MathJax.typesetPromise([botMsg]);
-
-    }
-
-
-
-    // Render Mermaid Flowchart
-
-    if (mRes.code && typeof mermaid !== 'undefined') {
-
-      const graphDiv = document.createElement('div');
-
-      graphDiv.className = 'mermaid';
-
-      graphDiv.style.cssText = "margin-top: 10px; padding: 8px; background: #fff; border: 1px solid #ddd; border-radius: 6px; overflow-x: auto;";
-
-      const safeMermaid = mRes.code
-
-      .replace(/\[([^\]"]+)\]/g, '["$1"]')
-
-      .replace(/\{([^\}"]+)\}/g, '{"$1"}');
-
-    graphDiv.textContent = safeMermaid;
-
-    container.appendChild(graphDiv);
-
-      try {
-
-        await mermaid.run({ nodes: [graphDiv] });
-
-      } catch (e) {
-
-        graphDiv.innerHTML = `<pre style="font-size:11px; color:#b00;">Flowchart error:\n${mRes.code}</pre>`;
-
-      }
-
-    }
-
-
-
-    // Render Plotly Economics Graph
-
-    if (pRes.code && typeof Plotly !== 'undefined') {
-
-      const plotDiv = document.createElement('div');
-
-      plotDiv.style.cssText = "margin-top: 10px; width: 100%; height: 280px; background: #fff; border: 1px solid #ddd; border-radius: 6px;";
-
-      botMsg.appendChild(plotDiv);
-
-      try {
-
-        const fig = JSON.parse(pRes.code);
-
-        fig.layout = Object.assign({ margin: { t: 35, r: 15, b: 40, l: 45 }, showlegend: true }, fig.layout);
-
-        Plotly.newPlot(plotDiv, fig.data, fig.layout, { responsive: true, displayModeBar: false });
-
-      } catch (e) {
-
-        plotDiv.innerHTML = `<pre style="font-size:11px; color:#b00;">Graph JSON error:\n${pRes.code}</pre>`;
-
-      }
-
-    }
+    botMsg.innerHTML = `<strong>AI:</strong><br>${reply.replace(/\n/g, '<br>')}`;
 
   } catch (err) {
 
-    botMsg.innerHTML = `<span style="color:red;"><strong>Connection Error:</strong> Make sure AnythingLLM is open on Computer A and Tailscale Funnel is running.</span>`;
+    botMsg.innerHTML = `<span style="color:red;"><strong>Connection Error:</strong> Could not reach Computer A.</span>`;
 
   }
 
