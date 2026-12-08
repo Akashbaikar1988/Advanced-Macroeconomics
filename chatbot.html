@@ -137,9 +137,9 @@ async function sendMessage() {
   log.appendChild(botMsg);
   log.scrollTop = log.scrollHeight;
 
-  const enhancedPrompt = `${prompt}
+    const enhancedPrompt = `${prompt}
 
-[Formatting Instruction: Base your answer strictly on the uploaded documents. If the explanation involves a causal chain or flow, include a \`\`\`mermaid block starting with graph TD (use simple node labels with no parentheses inside brackets). If it involves an economics curve/graph like IS-LM, AD-AS, or Supply-Demand, include a \`\`\`plotly JSON block with {"data":[{"x":[...],"y":[...],"name":"...","mode":"lines"}],"layout":{"title":"...","xaxis":{"title":"..."},"yaxis":{"title":"..."}}}.]`;
+[Formatting Instruction: Answer strictly using the uploaded documents. If the retrieved context includes an <img src="images/..."> tag relevant to the user's question, you MUST copy and include that exact <img ...> HTML tag in your response so the diagram displays.]`;
 
   try {
     const response = await fetch(RAG_API_URL, {

@@ -222,6 +222,10 @@ Figure&nbsp;1: Classical General Equilibrium Model: Real and Monetary Sector Det
 <p>Once full-employment output is fixed, the goods market in <strong>Panel (A)</strong> of <a href="#fig-classical-eq" class="quarto-xref">Figure&nbsp;1</a> establishes equilibrium between desired saving (<span class="math inline">\(S\)</span>) and desired investment (<span class="math inline">\(I\)</span>). Here, saving is an increasing function of the real interest rate (<span class="math inline">\(r\)</span>) due to intertemporal substitution, whereas investment is a decreasing function of the real interest rate because higher borrowing costs reduce the profitability of marginal capital projects. The intersection of the <span class="math inline">\(S\)</span> and <span class="math inline">\(I\)</span> schedules at point <span class="math inline">\(E\)</span> determines the equilibrium real interest rate (<span class="math inline">\(r\)</span>) that ensures total output is fully absorbed without excess demand or unsold inventories.</p>
 <p>The transition from the real sector to the nominal sector occurs in the money market, shown in <strong>Panel (E)</strong> of <a href="#fig-classical-eq" class="quarto-xref">Figure&nbsp;1</a>, which embodies the Quantity Theory of Money (<span class="math inline">\(MV = PQ\)</span>). Projecting the fixed full-employment output (<span class="math inline">\(Q\)</span>) rightward from <strong>Panel (B)</strong> onto the rectangular hyperbola representing a given stock of nominal money supply (<span class="math inline">\(M\)</span>) and constant velocity (<span class="math inline">\(V\)</span>) pins down the equilibrium general price level (<span class="math inline">\(P\)</span>) at point <span class="math inline">\(M\)</span>. Finally, projecting this equilibrium price level downward into <strong>Panel (D)</strong> connects it with the equilibrium real wage ratio (<span class="math inline">\(W/P\)</span>) established earlier in the labor market. Along the ray extending from the origin with slope <span class="math inline">\(W/P\)</span>, the equilibrium price level uniquely determines the nominal money wage (<span class="math inline">\(W\)</span>), ensuring that nominal wages move strictly in proportion to the price level so that real employment and output remain undisturbed.</p>
 </section>
+<section id="diagram-classical-general-equilibrium-model" class="level2">
+<h2 class="anchored" data-anchor-id="diagram-classical-general-equilibrium-model">Diagram: Classical General Equilibrium Model</h2>
+<p>Keywords: classical model, labor market, real wage, full employment, production function, saving and investment, quantity theory of money, MV=PQ, nominal wage. Description: Five-panel diagram showing equilibrium in the labor market (Panel C), aggregate production function Q=f(N) (Panel B), goods market saving and investment (Panel A), money market MV hyperbola (Panel E), and nominal wage determination W/P (Panel D). Image Tag: <img src="Classical_Equilibrium_output_employment.png" alt="Classical General Equilibrium Model" style="max-width:100%; border-radius:6px; margin-top:8px; border:1px solid #ddd;"></p>
+</section>
 </section>
 
 </main>
@@ -494,11 +498,11 @@ async function sendMessage() {
 
 
 
-  const enhancedPrompt = `${prompt}
+    const enhancedPrompt = `${prompt}
 
 
 
-[Formatting Instruction: Base your answer strictly on the uploaded documents. If the explanation involves a causal chain or flow, include a \`\`\`mermaid block starting with graph TD (use simple node labels with no parentheses inside brackets). If it involves an economics curve/graph like IS-LM, AD-AS, or Supply-Demand, include a \`\`\`plotly JSON block with {"data":[{"x":[...],"y":[...],"name":"...","mode":"lines"}],"layout":{"title":"...","xaxis":{"title":"..."},"yaxis":{"title":"..."}}}.]`;
+[Formatting Instruction: Answer strictly using the uploaded documents. If the retrieved context includes an <img src="images/..."> tag relevant to the user's question, you MUST copy and include that exact <img ...> HTML tag in your response so the diagram displays.]`;
 
 
 

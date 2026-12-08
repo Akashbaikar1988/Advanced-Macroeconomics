@@ -124,3 +124,13 @@ The determination of real equilibrium begins in the labor market, depicted in **
 Once full-employment output is fixed, the goods market in **Panel (A)** of @fig-classical-eq establishes equilibrium between desired saving ($S$) and desired investment ($I$). Here, saving is an increasing function of the real interest rate ($r$) due to intertemporal substitution, whereas investment is a decreasing function of the real interest rate because higher borrowing costs reduce the profitability of marginal capital projects. The intersection of the $S$ and $I$ schedules at point $E$ determines the equilibrium real interest rate ($r$) that ensures total output is fully absorbed without excess demand or unsold inventories.
 
 The transition from the real sector to the nominal sector occurs in the money market, shown in **Panel (E)** of @fig-classical-eq, which embodies the Quantity Theory of Money ($MV = PQ$). Projecting the fixed full-employment output ($Q$) rightward from **Panel (B)** onto the rectangular hyperbola representing a given stock of nominal money supply ($M$) and constant velocity ($V$) pins down the equilibrium general price level ($P$) at point $M$. Finally, projecting this equilibrium price level downward into **Panel (D)** connects it with the equilibrium real wage ratio ($W/P$) established earlier in the labor market. Along the ray extending from the origin with slope $W/P$, the equilibrium price level uniquely determines the nominal money wage ($W$), ensuring that nominal wages move strictly in proportion to the price level so that real employment and output remain undisturbed.
+
+
+
+
+## Diagram: Classical General Equilibrium Model
+Keywords: classical model, labor market, real wage, full employment, production function, saving and investment, quantity theory of money, MV=PQ, nominal wage.
+Description: Five-panel diagram showing equilibrium in the labor market (Panel C), aggregate production function Q=f(N) (Panel B), goods market saving and investment (Panel A), money market MV hyperbola (Panel E), and nominal wage determination W/P (Panel D).
+Image Tag:
+<img src="Classical_Equilibrium_output_employment.png" alt="Classical General Equilibrium Model" style="max-width:100%; border-radius:6px; margin-top:8px; border:1px solid #ddd;">
+
