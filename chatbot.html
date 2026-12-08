@@ -9,7 +9,7 @@
      style="display: none; flex-direction: column; position: fixed; bottom: 85px; right: 24px; width: 420px; max-width: 92vw; height: 540px; max-height: 78vh; z-index: 9999; background: #ffffff; border: 1px solid #ddd; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.22); overflow: hidden; font-family: sans-serif;">
   
   <div style="background: #0d6efd; color: white; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
-    <strong style="font-size: 15px;">AI Assistant</strong>
+    <strong style="font-size: 15px;">Econ AI Assistant</strong>
     <div style="display: flex; align-items: center; gap: 10px;">
       <button onclick="clearChatHistory()" style="background: rgba(255,255,255,0.2); border: none; color: white; font-size: 12px; padding: 4px 10px; border-radius: 4px; cursor: pointer;">Clear</button>
       <button onclick="toggleEconChat()" style="background: transparent; border: none; color: white; font-size: 20px; line-height: 1; cursor: pointer;">&times;</button>
@@ -30,8 +30,10 @@
 </div>
 
 <script>
-  const RAG_API_URL = 'https://pop-os.tail1bfaed.ts.net/api/v1/workspace/economics/chat';
+// ⬇️ PASTE YOUR EXACT WORKSPACE SLUG & API KEY BELOW ⬇️
+const RAG_API_URL = 'https://pop-os.tail1bfaed.ts.net/api/v1/workspace/economics/chat';
   const API_KEY = 'Y46C2N1-RD14Z9R-M1YPMP8-Y4DE0PR';
+const STORAGE_KEY = 'econ_rag_normal_chat_v1';
 
 function toggleEconChat() {
   const popup = document.getElementById('econ-chat-popup');
@@ -56,6 +58,16 @@ function clearChatHistory() {
   renderStoredHistory();
 }
 
+function formatBotHtml(text, sources) {
+  let clean = text.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+  let html = `<div><strong>AI:</strong><br>${clean.replace(/\n/g, '<br>')}</div>`;
+  if (sources && sources.length > 0) {
+    const docNames = [...new Set(sources.map(s => s.title))].join(', ');
+    html += `<div style="margin-top: 8px; font-size: 11px; color: #555;"><strong>Sources:</strong> ${docNames}</div>`;
+  }
+  return html;
+}
+
 function renderStoredHistory() {
   const log = document.getElementById('chat-log');
   const history = getHistory();
@@ -66,8 +78,9 @@ function renderStoredHistory() {
   log.innerHTML = history.map(item =>
     item.role === 'user'
       ? `<div style="margin-bottom: 10px; padding: 8px 10px; background: #e9f2ff; border-radius: 8px;"><strong>You:</strong> ${item.text}</div>`
-      : `<div style="margin-bottom: 12px; padding: 10px; background: #f4f6f8; border-radius: 8px; border: 1px solid #e5e7eb;"><strong>AI:</strong><br>${item.text.replace(/\n/g, '<br>')}</div>`
+      : `<div style="margin-bottom: 12px; padding: 10px; background: #f4f6f8; border-radius: 8px; border: 1px solid #e5e7eb;">${formatBotHtml(item.text, item.sources)}</div>`
   ).join('');
+  if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([log]);
   log.scrollTop = log.scrollHeight;
 }
 
@@ -92,22 +105,27 @@ async function sendMessage() {
   log.scrollTop = log.scrollHeight;
 
   try {
-    const response = await fetch(OLLAMA_URL, {
+    const response = await fetch(RAG_API_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${API_KEY}`
+      },
       body: JSON.stringify({
-        model: MODEL_NAME,
-        messages: [{ role: 'user', content: prompt }],
-        stream: false
+        message: prompt,
+        mode: 'chat'
       })
     });
 
     const data = await response.json();
-    const reply = (data.message && data.message.content) ? data.message.content : 'No response received.';
-    saveMessage({ role: 'bot', text: reply });
-    botMsg.innerHTML = `<strong>AI:</strong><br>${reply.replace(/\n/g, '<br>')}`;
+    const reply = data.textResponse || data.message || data.error || 'No response received.';
+    const sources = data.sources || [];
+
+    saveMessage({ role: 'bot', text: reply, sources });
+    botMsg.innerHTML = formatBotHtml(reply, sources);
+    if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([botMsg]);
   } catch (err) {
-    botMsg.innerHTML = `<span style="color:red;"><strong>Connection Error:</strong> Could not reach Computer A.</span>`;
+    botMsg.innerHTML = `<span style="color:red;"><strong>Connection Error:</strong> Make sure AnythingLLM is open on Computer A and Tailscale Funnel is running.</span>`;
   }
   log.scrollTop = log.scrollHeight;
 }
